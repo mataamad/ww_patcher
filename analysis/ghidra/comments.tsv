@@ -1,0 +1,51 @@
+# comments.tsv -- curated "why" notes for the decomp corpus (decomp-improvement-plan.md #3)
+#
+# Applied by Deep6Dump.java (step 2e) as Ghidra comments that render inline in BOTH the decomp
+# (as the /* */ plate header, APPENDED after the "src: ..." line) and the .asm header ("; note:").
+# This surfaces the prose "why" right where the code is read,
+# so it isn't re-discovered. Sourced from analysis/data/key-functions.md and the topic docs.
+#
+# FORMAT: two TAB-separated columns -- target <TAB> note
+#   - target = a function NAME (-> plate comment on that function) or a 0xVA. A 0xVA that is a function
+#     entry gets a plate; any other 0xVA gets a PRE comment at that address.
+#   - note = one line (may be long). Keep it a factual, load-bearing summary, not a paraphrase of code.
+#   - columns MUST be separated by a literal tab.
+#
+# name<TAB>note
+ExecFight_	The melee SWING RESOLVER (to-hit + damage + traits + armor/shield). Dispatched by ATQCheck_ as msg type 0x15; DamageMonster_ applies the result.
+RollHpMax_	ROLLS TOTAL HP (level-dependent). XP->level is CurrentPCLevel_ (x1.5 series).
+ATQCheck_	The COMBAT DISPATCHER (msg type 0x15 -> ExecFight_).
+MyName_	Returns a weapon's name/description pointer. The damage roll is in the melee/spell resolvers.
+sprintf_	Preserves EBX/ECX/EDX (push/pop) -- do not narrow its signature.
+InvokeTheItem_	The item-INVOKE reward granter (item -> skill/trait). E.g. Golden Lamp -> Arm of Argus (trait 41).
+LoadTOWNButtons_	Loads the town bitmaps/palettes (Bmp16_MaskLoadFromBMP_ xN).
+ReadPCPortrait_	A per-PC portrait/model refresh (10 unrelated callers).
+DrawScrollGold_	Also the GENERIC town dialogue-line text renderer (Text_FGSTR_, font 8, Y~340, colour 0x25).
+MakeGMJournalEntry_	A journal-key COMMIT for the current spoke-message bracket (gated on [0x5ED42C]), not a flush; only caller is ShopMsgStartDialog_.
+D6Err_	Fatal assert -- logs 'D6Err Fatal: %s' then modal/exit_ (older notes call it D6ErrFatal_). Many dialogue guards call it on a bad index/queue state.
+PlayPCTalk_	ENQUEUEs an SFX. CheckSFXQueue_ is the per-frame player of the queued wavs.
+SetMField_	REGISTERs a hotspot/'ball' rect (eax=x1,edx=y1,ebx=x2,ecx=y2) into the coord arrays (cap 128). Adding one mid-frame desyncs 0x6B60C8 -- return the live count or register last.
+GivePCGold_	The PC RECEIVES gold here (merges a gold item stack in).
+RemoveAllPCGold_	The PC SURRENDERS all gold here (zeroes its gold slots + total).
+PoolPCGold_	POOLs ALL party gold onto the active PC (why every guild request handler calls it before shopping); mode -1 is the only mode used.
+CheckBlockInput_	The TOWN dialogue lock / input gate (124-byte). Added by Patch 1.00, with its global _gBlockInput; retail has neither. 35 request handlers call it as 'call; test eax,eax; je'.
+Deep6Smit_	The smithy screen loop. Older notes call it the original SmitReq_ gate; that was a naming error.
+CheckDialogQueue_	The UNIVERSAL per-frame dialogue-line tick (town AND wild). Dispatches on g_dialogMsgType via 3 six-entry jump tables (WAIT/ADVANCE/FORMAT). Type 3 = wild NPC, 4 = narrator, 5 = script line (shops, guilds, Gareth's Dream). Timer 0x989680 = waiting for the player's answer.
+CheckSFXQueue_	The per-frame VOICE engine: a per-slot state machine (states 0..3). State 0 loads+starts the wav; poll states test WaveBufferStatus_ (>=0 = still playing). Forcing that negative = the voice-skip lever.
+PopDialogQueueMsg_	Pops ONE line from the DISPLAY queue (dec [0x5F0C5C]); display-only. ASSERTS via D6Err_ if the display queue is empty. Lockstep partner of PopNPCMSG_.
+PopNPCMSG_	Pops ONE line from the SLOT queue only (frees text, dec [0x5D9288]); HALF a line-advance -- looping it alone from the render phase soft-locks. Pair with PopDialogQueueMsg_.
+access_	File-exists check (returns 0 if OK, non-zero -> the handle=-1 no-play path). Used by CheckSFXQueue_ state 0 to guard the wav load.
+ProcessModeOp_	The ACTION-BALL APPLIER -- maps a clicked HUD action ball / F-key code to the selected PC's action mode via SetPCReadyMode_ (case 0=fight 0x15, 1=spell 0x10, 2=steal 0x22, 3/8=use-scroll 0x11/0x1F, 4=TALK 0x21, 5=0x1E, 6=spec-op 0x46, 7=give 0x47). See analysis/action-mode/.
+SetPCReadyMode_	The per-PC ACTION-MODE WRITER (only store of [0x6B50C0+pc*4]=mode); the "stop actions" is the side effect. Entering 0x21/0x24 from another mode saves the previous mode+params to _gTalkReadyMode/_gTalkReadyData/_gTalkReadyTarg for restore.
+CheckHOTMODE_	Consumes the ONE-SHOT hotkey mode request [0x5D7BC4] (written by the Cmd_HK_* F-key handlers; -1 = none) and applies it as ProcessModeOp_(_gPCaop, code).
+MovementLoop_	The FIELD-HUD per-frame handler: lexicon show/route (mode 0x21 = TALK -> AdvancePCLexicon_/ProcessLexicon_), SetModeButtons_ call site, hotspot click dispatch by band (mode balls -> ProcessModeOp_), hotkey-request consume. THE function to read for "how does a HUD click route".
+DisplayLocalMsg_	Appends one line to the NPC message queue and increments the count _npcMsgIDX [0x5D9288] -- used by BOTH dialogue VMs (town GM and wild), so [0x5D9288]>0 is NOT a town-only gate (use the line type [0xB074B0]: 5 = script, 3 = wild).
+0x6b50c0	_gPCReadyMode = the per-PC ACTION-MODE dword array ("what the parchment scroll shows"), indexed by _gPCaop [0x6B72AC]. 0x21 = TALK ; full value table in doc 28.
+Cmd_HK_Give_	F-key mode hotkey: writes a one-shot BALL CODE into [0x5D7BC4] (consumed by CheckHOTMODE_, applied by ProcessModeOp_). Stores 3, the same code as Cmd_HK_Use_; Cmd_HK_Talk_ stores 4.
+DisplayITEM_	The D6ITEM.DAT loader: lseek(type*0x11c) + read 0x11c (284B/record, 857 items, 1-indexed). Record fields decoded in analysis/data-dump/tables/D6ITEM/schema.md.
+MonRec_Load_	The D6MONS.DAT monster-record LOADER (D6malloc 0x154 + read 0x154 => 340B/record, 372 monsters). Also loads D6MONSND (0xb8) + D6TREAS (200). Fields: analysis/data-dump/tables/D6MONS/schema.md.
+ResetMonsterWeapon_	Iterates the D6MONS item/attack list at rec+0xbc (16 entries x 4B: {type,qty,item_idx}); item_idx indexes the item table (x0x11c).
+LoadNPC_	LOADS a D6NPC.DAT record (lseek(idx*0x24) + read 0x24 => 36B/record, 1-based ids). D6NPC = NPC stats/shop table, distinct from NPCDATA.PAK dialogue. Fields: analysis/data-dump/tables/D6NPC/.
+LoadProp_	The D6PROP.DAT loader: u32 count@0, lseek(idx*0x38) => 56B/record, 238 props, 1-based. Fields: analysis/data-dump/tables/D6PROP/schema.md.
+InitHelmData_	Reads the D6HELM.DAT header (u32 group_count, u32 per_group=16, u16[128] group table); GetHelmData_ reads records at (grp*16+i)*0x26+0x108 (38B, 9 f32 + u16). analysis/data-dump/tables/D6HELM/.
+LoadWorldGameData_	READS D6WORLD.DAT into world globals (gWorldClock..gPartyI, 5416B exactly). D6WORLD is SAVE STATE, not a static table. analysis/data-dump/notes/D6WORLD-saveformat.md.

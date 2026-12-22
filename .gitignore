@@ -1,0 +1,49 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Game files: supply your own, never commit them
+*.exe
+*.EXE
+*.exe.bak
+*.PAK
+*.pak
+builds/
+
+# Fetched tools and Ghidra projects (see README.md)
+tools/re-tools/
+tools/ghidra_12.1.2_PUBLIC/
+tools/jdk-21.0.11+10/
+tools/nsis-3.11/
+tools/*.zip
+tools/ghidra-projects/
+*.rep/
+*.gpr
+
+# Generated from the game by the scripts
+analysis/disasm/
+analysis/disassembly/
+analysis/*/disasm/
+analysis/*/disassembly/
+analysis/decompiled/auto/
+analysis/auto-corpus-INDEX.tsv
+analysis/symbols.sqlite
+analysis/db/
+analysis/data/*.tsv
+analysis/data/*.txt
+analysis/borland-overlay/*.tsv
+!analysis/borland-overlay/coined-aliases.tsv
+analysis/levelup/data/*.tsv
+analysis/cutscene-anim/data/
+analysis/data-dump/manifest/
+analysis/data-dump/tables/
+analysis/data-dump/levels/
+analysis/scripts-dump/gmdata/
+analysis/scripts-dump/npcdata/
+analysis/scripts-dump/index.json
+analysis/scripts-dump/INDEX.md
+
+# ww_patcher build outputs
+ww_patcher/client/features.nsh
+ww_patcher/client/manifest.bin
+ww_patcher/client/*.obj

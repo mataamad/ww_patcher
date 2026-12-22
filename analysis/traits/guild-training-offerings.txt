@@ -1,0 +1,45 @@
+guild        addr      rank-gate  trait
+  SMIT(0)    0x52d7ee  edi>5     45 Oath of Swords
+  SMIT(0)    0x52d82e  edi>4      2 Ironmight
+  SMIT(0)    0x52d86f  edi>4     25 Stun Blow
+  SMIT(0)    0x52d8b3  edi>4     27 Fletchery
+  SMIT(0)    0x52d8f2  edi>3     23 Double Strike
+  SMIT(0)    0x52d93a  edi>2     29 Blacksmith
+  MAGE(1)    0x52da56  edi>5     46 Oath of Scrolls
+  MAGE(1)    0x52da95  edi>4     55 Quickspeak
+  MAGE(1)    0x52dacf  edi>4     33 Scroll Lore
+  MAGE(1)    0x52db0e  edi>3     30 Occultist
+  MAGE(1)    0x52db5e  edi>2     28 Ancient Lore
+  TEMPLE(2)  0x52dc7b  edi>5     46 Oath of Scrolls
+  TEMPLE(2)  0x52dcc8  edi>4     44 Crusade
+  TEMPLE(2)  0x52dd0c  edi>4     44 Crusade
+  TEMPLE(2)  0x52dd46  edi>4     55 Quickspeak
+  TEMPLE(2)  0x52dd80  edi>4     32 Healer
+  TEMPLE(2)  0x52ddbf  edi>3     31 Cabalist
+  TEMPLE(2)  0x52de0e  edi>2     28 Ancient Lore
+  PAWN(3)    0x52df24  edi>5     15 Backstab
+  PAWN(3)    0x52df8e  edi>4     37 Iron Lung
+  PAWN(3)    0x52dfca  edi>4     61 Cloak of Night
+  PAWN(3)    0x52e049  edi>3      8 Trickery
+  PAWN(3)    0x52e085  edi>3     56 Deadfall
+  PAWN(3)    0x52e0f6  edi>2     28 Ancient Lore
+  PAWN(3)    0x52e140  edi>2     34 Merchant
+  PAWN(3)    0x52e194  edi>1      6 Sneak
+  PAWN(3)    0x52e1f2  edi>1     65 Musician
+  DOJO(4)    0x52e2bd  edi>5     16 Enlightnment
+  DOJO(4)    0x52e333  edi>4     15 Backstab
+  DOJO(4)    0x52e381  edi>4     59 Chi-Master
+  DOJO(4)    0x52e3c5  edi>4     13 Lethal Fist
+  DOJO(4)    0x52e40a  edi>3     23 Double Strike
+  DOJO(4)    0x52e468  edi>3     54 Tiger Strike
+  DOJO(4)    0x52e4b0  edi>3     13 Lethal Fist
+  DOJO(4)    0x52e4f5  edi>2     61 Cloak of Night
+  DOJO(4)    0x52e53f  edi>2     56 Deadfall
+  DOJO(4)    0x52e5a3  edi>2     54 Tiger Strike
+  DOJO(4)    0x52e607  edi>2     12 Spirit Shield
+  DOJO(4)    0x52e64f  edi>2     13 Lethal Fist
+  DOJO(4)    0x52e690  edi>2     13 Lethal Fist
+  DOJO(4)    0x52e70e  edi>1     61 Cloak of Night
+
+trait 57 offered? NO
+all traits offered anywhere: [2, 6, 8, 12, 13, 15, 16, 23, 25, 27, 28, 29, 30, 31, 32, 33, 34, 37, 44, 45, 46, 54, 55, 56, 59, 61, 65]

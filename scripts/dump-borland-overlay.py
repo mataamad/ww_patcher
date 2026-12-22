@@ -1,0 +1,138 @@
+#!/usr/bin/env python3
+"""Dump the Watcom debug info appended to deep6.exe into inspectable TSVs.
+
+Parsing lives in deep6lib/debuginfo.py. Record classes:
+
+    seg1 kind4 = public code      seg1 kind5 = static code      seg1 kind0 = import thunks
+    seg2 kind2 = public data      seg2 kind3 = static data
+
+Outputs under analysis/borland-overlay/ (all regenerable from the exe):
+    modules.tsv           idx, file offset, path
+    symbols.tsv           every record: va, name, seg, kind, class, module idx+path
+    globals.tsv           seg2 subset sorted by VA
+    static-functions.tsv  seg1 kind5 subset, beside the name in analysis/symbols.sqlite
+    README.md             counts + provenance
+
+Usage:  python scripts/dump-borland-overlay.py [--exe exe_variants/deep6-gog-1.0b-hotfix2.exe]
+"""
+from __future__ import annotations
+
+import argparse
+import collections
+import sqlite3
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+from deep6lib import debuginfo  # noqa: E402
+
+DEFAULT_EXE = ROOT / "exe_variants" / "deep6-gog-1.0b-hotfix2.exe"
+OUT = ROOT / "analysis" / "borland-overlay"
+SQLITE = ROOT / "analysis" / "symbols.sqlite"
+
+SEG_CLASS = {
+    (1, 4): "public-code",
+    (1, 5): "static-code",
+    (2, 2): "public-data",
+    (2, 3): "static-data",
+    (1, 0): "import-thunk",
+}
+
+
+def extract(exe_path: Path) -> dict:
+    """Programmatic API (used by ghidra_dump.py for decomp plan #10): parse the overlay and return
+    {seg_base: {1: codeVA, 2: dataVA}, modules: {idx: path}, records: [(name, off, seg, mod, kind)]}."""
+    info = debuginfo.load(exe_path)
+    return {
+        "seg_base": info.seg_base,
+        "modules": {i: path for i, (_, path, _) in enumerate(info.modules)},
+        "records": [(r.name, r.off, r.seg, r.mod, r.kind) for r in info.records],
+    }
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--exe", type=Path, default=DEFAULT_EXE)
+    a = ap.parse_args()
+
+    data = a.exe.read_bytes()
+    info = debuginfo.parse(data)
+    ov, ov_end, seg_base = info.overlay, info.end, info.seg_base
+    mods = [(i, pos, path, fields) for i, (pos, path, fields) in enumerate(info.modules)]
+    records = [(r.file_off, r.name, r.off, r.seg, r.mod, r.kind) for r in info.records]
+    counter = collections.Counter((r.seg, r.kind) for r in info.records)
+    wrong = [r for r in info.records if info.module_at(r.seg, r.off) != r.mod]
+    print(f"[overlay] {a.exe.name}: 0x{ov:x}..0x{ov_end:x}; {len(mods)} modules, {len(records)} records "
+          f"{dict(sorted(counter.items()))}; {len(wrong)} disagree with the linker's address table")
+    if wrong:
+        sys.exit(f"symbol addresses are not trustworthy, first bad one: {wrong[0]}")
+
+    OUT.mkdir(parents=True, exist_ok=True)
+    modpath = {i: p for i, _, p, _ in mods}
+
+    def va_of(seg: int, off: int) -> int | None:
+        return seg_base[seg] + off if seg in seg_base else None
+
+    # --- modules.tsv ---
+    with (OUT / "modules.tsv").open("w", encoding="utf-8") as f:
+        f.write("idx\tfile_off\tpath\tfields_hex\n")
+        for i, pos, p, fx in mods:
+            f.write(f"{i}\t0x{pos:x}\t{p}\t{fx}\n")
+
+    # --- symbols.tsv (everything) ---
+    with (OUT / "symbols.tsv").open("w", encoding="utf-8") as f:
+        f.write("va\tname\tseg\tkind\tclass\tmod\tmodule\n")
+        for _, name, off, seg, mod, kind in records:
+            va = va_of(seg, off)
+            f.write(f"{'0x%x' % va if va is not None else '?off=0x%x' % off}\t{name}\t{seg}\t{kind}\t"
+                    f"{SEG_CLASS.get((seg, kind), f'seg{seg}-kind{kind}')}\t{mod}\t{modpath.get(mod, '')}\n")
+
+    # --- globals.tsv (seg2, sorted by VA) ---
+    seg2 = sorted(((va_of(2, off), name, kind, mod) for _, name, off, seg, mod, kind in records if seg == 2))
+    with (OUT / "globals.tsv").open("w", encoding="utf-8") as f:
+        f.write("va\tname\tclass\tmodule\n")
+        for va, name, kind, mod in seg2:
+            f.write(f"0x{va:x}\t{name}\t{'public' if kind == 2 else 'static'}\t{modpath.get(mod, '')}\n")
+
+    # --- static-functions.tsv (seg1 kind5) with corpus cross-check ---
+    corpus: dict[str, str] = {}
+    if SQLITE.exists():
+        con = sqlite3.connect(SQLITE)
+        corpus = {va: nm for va, nm in con.execute("SELECT va, name FROM functions")}
+        con.close()
+    k5 = sorted(((va_of(1, off), name, mod) for _, name, off, seg, mod, kind in records if seg == 1 and kind == 5))
+    with (OUT / "static-functions.tsv").open("w", encoding="utf-8") as f:
+        f.write("va\tname\tmodule\tcorpus\n")
+        for va, name, mod in k5:
+            cur = corpus.get(f"0x{va:x}", "NOT-IN-CORPUS" if corpus else "")
+            f.write(f"0x{va:x}\t{name}\t{modpath.get(mod, '')}\t{cur}\n")
+
+    # --- README ---
+    (OUT / "README.md").write_text(f"""# Watcom debug-info dump
+
+Generated by `scripts/dump-borland-overlay.py` from `{a.exe.name}` (0x{ov:x}..0x{ov_end:x}, {ov_end - ov:,} bytes).
+Format and parser: `deep6lib/debuginfo.py`. ("Borland" in the folder name is a historical mistake: it is Watcom.)
+VA bases: seg1 (code) = 0x{seg_base[1]:x}, seg2 (DGROUP+.bss data) = 0x{seg_base[2]:x}.
+Every record's address falls in the module it claims, according to the linker's separate address table.
+
+| file | rows | what |
+|---|---:|---|
+| modules.tsv | {len(mods)} | module table: source-file paths ('D:\\\\d6\\\\work\\\\*.c', .ASM, RTL) |
+| symbols.tsv | {len(records)} | every record, classified (all names, including several at one address) |
+| globals.tsv | {len(seg2)} | named data symbols (public+static) |
+| static-functions.tsv | {len(k5)} | static functions, with the corpus name for comparison |
+| coined-aliases.tsv | - | our own names for globals beside the original ones (written by ghidra_dump.py) |
+| renames-2026-12-22.tsv | - | what each name used to be attached to, for reading older notes |
+
+Record census: {', '.join(f"seg{s}/kind{k}={n}" for (s, k), n in sorted(counter.items()))}.
+Until 2026-12-22 every name was attached to the next symbol's address; see `renames-2026-12-22.tsv`.
+""", encoding="utf-8")
+
+    print(f"[out] {OUT.relative_to(ROOT)}: modules.tsv({len(mods)}) symbols.tsv({len(records)}) "
+          f"globals.tsv({len(seg2)}) static-functions.tsv({len(k5)}) README.md")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

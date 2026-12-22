@@ -1,0 +1,38 @@
+{
+ "date": "2026-12-22T05:08:17Z",
+ "nfiles": 4903,
+ "totals": {
+  "raw-abs-deref": {
+   "total": 81,
+   "files": 24
+  },
+  "raw-off-deref": {
+   "total": 17627,
+   "files": 2281
+  },
+  "undefinedN": {
+   "total": 29539,
+   "files": 3791
+  },
+  "param_N": {
+   "total": 52710,
+   "files": 3861
+  },
+  "iVar/uVar": {
+   "total": 100597,
+   "files": 3468
+  },
+  "DAT_": {
+   "total": 18327,
+   "files": 1984
+  },
+  "reg-ghosts": {
+   "total": 26269,
+   "files": 2266
+  },
+  "decomp-fail": {
+   "total": 0,
+   "files": 0
+  }
+ }
+}

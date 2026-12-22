@@ -1,0 +1,132 @@
+D6T height pc0 = 1536 world, 96 local (ids 1 0 model 1)
+D6T teleport-v2 live
+D6T go: F11 > SERPENT TEMPLE - BEFORE THE TIGHT SPOT
+D6T moved pc0 h1536 from -3780 -1678 864 want -3779 -1678 864 got -3779 -1678 864 hit 0
+D6T blocked pc0 h1536 from -3969 -1587 837 want -3974 -1584 836 got -3969 -1587 836 hit 2000000c
+D6T blocked pc0 h1536 from -4069 -1533 896 want -4073 -1531 894 got -4069 -1534 894 hit 2000000c
+D6T moved pc0 h1536 from -4091 -1534 873 want -4091 -1534 873 got -4091 -1534 873 hit 2000000c
+D6T blocked pc0 h1536 from -4129 -1534 853 want -4130 -1534 853 got -4129 -1534 853 hit 2000000c
+D6T moved pc0 h1536 from -4161 -1534 839 want -4161 -1534 839 got -4161 -1534 839 hit 2000000c
+D6T moved pc0 h1536 from -4229 -1534 838 want -4230 -1534 838 got -4230 -1534 838 hit 2000000c
+D6T moved pc0 h1536 from -4304 -1517 813 want -4304 -1517 813 got -4304 -1517 813 hit 0
+D6T moved pc0 h1536 from -4416 -1534 773 want -4417 -1534 772 got -4417 -1534 772 hit 0
+D6T moved pc0 h1536 from -4470 -1534 672 want -4469 -1534 671 got -4469 -1534 671 hit 0
+D6T moved pc0 h1536 from -4437 -1534 577 want -4437 -1534 576 got -4437 -1534 576 hit 0
+D6T moved pc0 h1536 from -4425 -1534 482 want -4424 -1534 481 got -4424 -1534 481 hit 0
+D6T moved pc0 h1536 from -4401 -1534 393 want -4400 -1534 392 got -4400 -1534 392 hit 0
+D6T blocked pc0 h1536 from -4348 -1470 338 want -4347 -1470 338 got -4348 -1470 338 hit 0
+D6T blocked pc0 h1536 from -4348 -1470 338 want -4348 -1470 338 got -4348 -1470 338 hit 0
+D6T blocked pc0 h1536 from -4348 -1470 338 want -4348 -1470 338 got -4348 -1470 338 hit 0
+D6T blocked pc0 h1536 from -4348 -1470 338 want -4348 -1470 338 got -4348 -1470 338 hit 0
+D6T moved pc0 h1536 from -4350 -1470 338 want -4350 -1470 338 got -4350 -1470 338 hit 0
+D6T moved pc0 h1536 from -4461 -1496 305 want -4462 -1496 305 got -4462 -1496 305 hit 0
+D6T moved pc0 h1536 from -4504 -1491 241 want -4504 -1491 242 got -4504 -1491 242 hit 0
+D6T moved pc0 h1536 from -4413 -1496 377 want -4413 -1496 378 got -4413 -1496 378 hit 0
+D6T moved pc0 h1536 from -4446 -1534 482 want -4447 -1534 483 got -4447 -1534 483 hit 0
+D6T moved pc0 h1536 from -4468 -1534 573 want -4468 -1534 574 got -4468 -1534 574 hit 0
+D6T moved pc0 h1536 from -4431 -1534 665 want -4430 -1534 665 got -4430 -1534 665 hit 0
+D6T moved pc0 h1536 from -4412 -1534 760 want -4412 -1534 761 got -4412 -1534 761 hit 0
+D6T moved pc0 h1536 from -4354 -1534 830 want -4354 -1534 831 got -4354 -1534 830 hit 2000000c
+D6T blocked pc0 h1536 from -4341 -1534 830 want -4340 -1534 831 got -4341 -1534 830 hit 2000000c
+D6T blocked pc0 h1536 from -4341 -1534 830 want -4340 -1534 830 got -4341 -1534 830 hit 2000000c
+D6T blocked pc0 h1536 from -4341 -1534 830 want -4340 -1534 830 got -4341 -1534 830 hit 2000000c
+D6T blocked pc0 h1536 from -4341 -1534 830 want -4340 -1534 830 got -4341 -1534 830 hit 2000000c
+D6T blocked pc0 h1536 from -4341 -1534 830 want -4340 -1534 830 got -4341 -1534 830 hit 2000000c
+D6T blocked pc0 h1536 from -4341 -1534 830 want -4340 -1534 830 got -4341 -1534 830 hit 2000000c
+D6T blocked pc0 h1536 from -4341 -1534 830 want -4340 -1534 830 got -4341 -1534 830 hit 2000000c
+D6T moved pc0 h1536 from -4262 -1507 803 want -4261 -1508 803 got -4261 -1507 803 hit 0
+D6T moved pc0 h1536 from -4165 -1522 819 want -4164 -1523 819 got -4164 -1523 819 hit 0
+D6T moved pc0 h1536 from -4073 -1534 836 want -4072 -1534 836 got -4072 -1534 836 hit 0
+D6T moved pc0 h1536 from -3984 -1579 848 want -3984 -1579 848 got -3984 -1579 848 hit 0
+D6T moved pc0 h1536 from -3908 -1621 858 want -3908 -1622 858 got -3908 -1622 858 hit 0
+D6T moved pc0 h1536 from -3849 -1649 903 want -3849 -1649 904 got -3849 -1649 904 hit 0
+D6T blocked pc0 h1536 from -3839 -1646 912 want -3839 -1646 912 got -3839 -1646 911 hit 0
+D6T moved pc0 h1536 from -3777 -1678 878 want -3776 -1678 878 got -3776 -1678 878 hit 0
+D6T moved pc0 h1536 from -3694 -1678 829 want -3694 -1678 829 got -3694 -1678 829 hit 0
+D6T moved pc0 h1536 from -3613 -1654 784 want -3612 -1654 784 got -3612 -1654 784 hit 0
+D6T moved pc0 h1536 from -3519 -1651 770 want -3518 -1651 769 got -3518 -1651 769 hit 0
+D6T moved pc0 h1536 from -3441 -1660 709 want -3440 -1660 708 got -3440 -1660 708 hit 0
+D6T moved pc0 h1536 from -3380 -1653 632 want -3379 -1652 631 got -3379 -1652 631 hit 0
+D6T moved pc0 h1536 from -3326 -1622 536 want -3326 -1622 535 got -3326 -1622 534 hit 0
+D6T moved pc0 h1536 from -3225 -1604 460 want -3225 -1604 459 got -3224 -1604 459 hit 0
+D6T blocked pc0 h1536 from -3242 -1601 448 want -3242 -1601 448 got -3242 -1601 448 hit 0
+D6T blocked pc0 h1536 from -3245 -1603 448 want -3245 -1603 448 got -3245 -1603 448 hit 0
+D6T blocked pc0 h1536 from -3250 -1603 448 want -3250 -1603 448 got -3250 -1603 448 hit 0
+D6T blocked pc0 h1536 from -3253 -1603 448 want -3253 -1603 448 got -3253 -1603 448 hit 0
+D6T blocked pc0 h1536 from -3256 -1603 448 want -3256 -1603 448 got -3256 -1603 448 hit 0
+D6T blocked pc0 h1536 from -3259 -1603 448 want -3259 -1603 448 got -3259 -1603 448 hit 0
+D6T blocked pc0 h1536 from -3261 -1603 448 want -3261 -1603 448 got -3261 -1603 448 hit 0
+D6T blocked pc0 h1536 from -3262 -1603 448 want -3262 -1604 448 got -3262 -1603 448 hit 0
+D6T moved pc0 h1536 from -3271 -1662 467 want -3271 -1662 468 got -3271 -1662 468 hit 0
+D6T moved pc0 h1536 from -3308 -1662 554 want -3309 -1662 554 got -3309 -1662 554 hit 0
+D6T moved pc0 h1536 from -3369 -1660 638 want -3369 -1660 638 got -3369 -1660 638 hit 0
+D6T moved pc0 h1536 from -3446 -1645 706 want -3446 -1645 707 got -3447 -1645 708 hit 0
+D6T moved pc0 h1536 from -3516 -1641 783 want -3517 -1641 783 got -3517 -1641 783 hit 0
+D6T moved pc0 h1536 from -3652 -1631 818 want -3652 -1631 818 got -3653 -1631 818 hit 0
+D6T moved pc0 h1536 from -3750 -1635 840 want -3751 -1635 840 got -3751 -1635 840 hit 0
+D6T moved pc0 h1536 from -3846 -1640 861 want -3847 -1640 861 got -3847 -1640 861 hit 0
+D6T moved pc0 h1536 from -3932 -1594 862 want -3933 -1593 862 got -3933 -1593 862 hit 0
+D6T moved pc0 h1536 from -4030 -1553 863 want -4031 -1553 863 got -4031 -1553 863 hit 0
+D6T moved pc0 h1536 from -4118 -1534 863 want -4118 -1534 863 got -4118 -1534 863 hit 0
+D6T moved pc0 h1536 from -4183 -1534 863 want -4183 -1534 863 got -4183 -1534 863 hit 0
+D6T moved pc0 h1536 from -4187 -1534 862 want -4187 -1534 862 got -4187 -1534 862 hit 0
+D6T height pc1 = 1536 world, 96 local (ids 0 1 model 2)
+D6T removing creature slot 12
+D6T removing creature slot 123
+D6T removing creature slot 124
+D6T removing creature slot 125
+D6T removing creature slot 126
+D6T removed 5 creatures
+D6T moved pc1 h1536 from -4186 -1534 862 want -4186 -1534 862 got -4186 -1534 862 hit 0
+D6T blocked pc1 h1536 from -3954 -1568 864 want -3949 -1568 864 got -3953 -1568 864 hit 0
+D6T moved pc1 h1536 from -3989 -1568 878 want -3989 -1568 878 got -3989 -1568 878 hit 0
+D6T blocked pc1 h1536 from -3953 -1568 864 want -3948 -1568 863 got -3953 -1568 864 hit 0
+D6T moved pc1 h1536 from -4027 -1555 888 want -4028 -1555 888 got -4027 -1555 888 hit 0
+D6T moved pc1 h1536 from -4089 -1530 901 want -4090 -1530 901 got -4090 -1530 901 hit 0
+D6T moved pc0 h1536 from -4146 -1509 923 want -4145 -1509 923 got -4145 -1509 923 hit 0
+D6T moved pc0 h1536 from -4177 -1526 905 want -4177 -1526 905 got -4177 -1526 905 hit 0
+D6T moved pc0 h1536 from -4255 -1534 879 want -4255 -1534 878 got -4255 -1534 878 hit 0
+D6T moved pc0 h1536 from -4335 -1534 849 want -4336 -1534 849 got -4336 -1534 849 hit 0
+D6T moved pc0 h1536 from -4366 -1519 783 want -4365 -1519 782 got -4365 -1519 783 hit 0
+D6T moved pc0 h1536 from -4305 -1510 806 want -4304 -1510 806 got -4304 -1510 806 hit 0
+D6T moved pc0 h1536 from -4217 -1521 818 want -4216 -1521 818 got -4216 -1521 818 hit 0
+D6T moved pc0 h1536 from -4130 -1534 834 want -4129 -1534 834 got -4129 -1534 834 hit 0
+D6T moved pc0 h1536 from -4007 -1566 847 want -4007 -1566 847 got -4007 -1566 847 hit 0
+D6T blocked pc0 h1536 from -4002 -1568 847 want -4001 -1568 847 got -4002 -1568 847 hit 0
+D6T blocked pc0 h1536 from -4001 -1568 847 want -4001 -1568 847 got -4001 -1568 847 hit 0
+D6T blocked pc0 h1536 from -3955 -1568 866 want -3955 -1568 866 got -3955 -1568 866 hit 0
+D6T blocked pc0 h1536 from -3953 -1568 864 want -3953 -1568 864 got -3953 -1568 864 hit 0
+D6T blocked pc0 h1536 from -3953 -1568 864 want -3953 -1568 864 got -3953 -1568 864 hit 0
+D6T blocked pc0 h1536 from -3953 -1568 864 want -3953 -1568 864 got -3953 -1568 864 hit 0
+D6T blocked pc0 h1536 from -3953 -1568 864 want -3953 -1568 864 got -3953 -1568 864 hit 0
+D6T blocked pc0 h1536 from -3953 -1568 864 want -3953 -1568 864 got -3953 -1568 864 hit 0
+D6T blocked pc0 h1536 from -3953 -1568 864 want -3953 -1568 864 got -3953 -1568 864 hit 0
+D6T blocked pc0 h1536 from -3953 -1568 864 want -3953 -1568 864 got -3953 -1568 864 hit 0
+D6T blocked pc0 h1536 from -3953 -1568 864 want -3953 -1568 864 got -3953 -1568 864 hit 0
+D6T blocked pc0 h1536 from -3953 -1568 864 want -3953 -1568 864 got -3953 -1568 864 hit 0
+D6T blocked pc0 h1536 from -3953 -1568 864 want -3953 -1568 864 got -3953 -1568 864 hit 0
+D6T moved pc0 h1536 from -3953 -1568 864 want -3953 -1568 864 got -3953 -1568 864 hit 0
+D6T blocked pc0 h1536 from -3953 -1568 864 want -3953 -1568 864 got -3953 -1568 864 hit 0
+D6T blocked pc0 h1536 from -3953 -1568 864 want -3953 -1568 864 got -3953 -1568 864 hit 0
+D6T blocked pc0 h1536 from -3953 -1568 864 want -3953 -1568 864 got -3953 -1568 864 hit 0
+D6T blocked pc0 h1536 from -3953 -1568 864 want -3953 -1568 864 got -3953 -1568 864 hit 0
+D6T blocked pc0 h1536 from -3953 -1568 864 want -3953 -1568 864 got -3953 -1568 864 hit 0
+D6T blocked pc0 h1536 from -3953 -1568 864 want -3953 -1568 864 got -3953 -1568 864 hit 0
+D6T go: F11 > SERPENT TEMPLE - BEFORE THE TIGHT SPOT
+D6T moved pc0 h1536 from -3794 -1662 900 want -3797 -1661 904 got -3797 -1660 903 hit 0
+D6T removing creature slot 12
+D6T removed 1 creatures
+D6T moved pc0 h1536 from -4105 -1534 861 want -4110 -1532 861 got -4110 -1534 861 hit 0
+D6T moved pc0 h1536 from -3872 -1642 850 want -3867 -1645 851 got -3867 -1645 851 hit 0
+D6T moved pc0 h1536 from -3743 -1651 860 want -3742 -1651 860 got -3742 -1651 860 hit 0
+D6T moved pc0 h1536 from -3654 -1634 839 want -3653 -1634 838 got -3653 -1634 838 hit 0
+D6T moved pc0 h1536 from -3567 -1634 804 want -3567 -1634 803 got -3567 -1634 804 hit 0
+D6T blocked pc0 h1536 from -3553 -1634 802 want -3552 -1634 802 got -3553 -1634 802 hit 0
+D6T blocked pc0 h1536 from -3553 -1634 802 want -3552 -1634 801 got -3553 -1634 802 hit 0
+D6T blocked pc0 h1536 from -3553 -1634 802 want -3552 -1634 801 got -3553 -1634 802 hit 0
+D6T moved pc0 h1536 from -3491 -1665 764 want -3491 -1665 764 got -3491 -1665 764 hit 0
+D6T moved pc0 h1536 from -3417 -1668 709 want -3416 -1668 709 got -3416 -1668 709 hit 0
+D6T moved pc0 h1536 from -3362 -1664 627 want -3361 -1664 627 got -3361 -1664 627 hit 0
+D6T moved pc0 h1536 from -3320 -1627 551 want -3320 -1627 550 got -3320 -1627 550 hit 0
+D6T blocked pc0 h1536 from -3248 -1629 537 want -3247 -1629 538 got -3248 -1629 537 hit 0
+D6T moved pc0 h1536 from -3260 -1629 549 want -3260 -1629 550 got -3260 -1629 550 hit 0

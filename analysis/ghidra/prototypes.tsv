@@ -1,0 +1,43 @@
+# prototypes.tsv -- curated function signatures for the decomp corpus (decomp-improvement-plan.md #2)
+#
+# Applied by Deep6Dump.java after the __deep6regcall convention is installed and before the dump.
+# Ghidra assigns parameter STORAGE from the convention (EAX,EDX,EBX,ECX,then stack), so params here
+# are POSITIONAL in that order: column-1 param -> EAX, 2 -> EDX, 3 -> EBX, 4 -> ECX, rest -> stack.
+# This turns Text_FGSTR_(param_1..5) into Text_FGSTR_(font,str,x,y,color) and, because storage is by
+# register, the names+types propagate to every call site.
+#
+# FORMAT: three TAB-separated columns -- name <TAB> return-type <TAB> C-style param list
+#   - param list: comma-separated `type name`; the rightmost identifier is the name, the rest the type.
+#     Pointers use `*` (`char *str`, `PcRecord *pc`). Empty column / `void` / `(void)` = no params.
+#   - types resolve via Deep6Dump.resolveType: C builtins (int/uint/short/ushort/char/byte/void),
+#     pointers, arrays, and the structs in deep6_types.h (PcRecord, PcDetail, PcReplyEntry).
+#   - columns MUST be separated by literal tabs (spaces within the param list are fine).
+#
+# RULE: only add a prototype whose parameter register/stack mapping is CONFIRMED (key-functions.md
+# convention notes, or a hand-verified curated decomp). A WRONG signature mis-renders every call site,
+# so when unsure, leave the function on Ghidra's inferred params. Grow this file over time.
+#
+# name	return	params
+#
+# --- render / text / draw (conventions in analysis/data/key-functions.md "Render / draw") ---
+Text_FGSTR_	void	int font, char *str, int x, int y, int color
+Font_StrWidth_	int	int font, char *str
+D6_Canvas_FillArea16_	void	void *surface, int x, int y, int w, int h, ushort color16
+#
+# --- input (key-functions.md "Input / audio") ---
+SetMField_	void	short x1, short y1, short x2, short y2
+#
+# --- gold / items (curated analysis/decompiled/reward-engine.c) ---
+GivePCGold_	void	PcRecord *pc, int amount
+RemoveAllPCGold_	void	PcRecord *pc, int msgTarget
+# TakePCGold_ takes a 3rd (EBX) arg: an accumulator threaded into RemovePCGold_ (dropping it leaks
+# an in_EBX ghost). pc is confirmed PcRecord*; amount/acc names are INFERRED from use, not confirmed.
+TakePCGold_	int	PcRecord *pc, int amount, int acc
+PoolPCGold_	void	PcRecord *activePC, int mode
+#
+# --- item helpers (townsmit.c): the type arg carries enum ItemType (gold = 0x32). Other params kept
+# close to Ghidra's inferred widths (short*~undefined2*, int*~undefined4*) so bodies don't regress. ---
+# ItemToInv_(buf, type, mode): fills a 0x56-byte item record indexed by type.
+ItemToInv_	void	short *itemBuf, ItemType type, int mode
+# GiveItemToPC_(pc, amount, type, mode, item, out): merges an item stack into pc's inventory. param_3=type.
+GiveItemToPC_	int	int pc, int amount, ItemType type, int mode, int *item, int *outSlot

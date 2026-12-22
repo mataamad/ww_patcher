@@ -1,0 +1,53 @@
+# Line-ending policy for the W&W RE repo.
+#
+# Goal: stop spurious whole-file "line changed" diffs. Source and docs are
+# stored and checked out as LF (they are already LF-dominant here); editors
+# that emit CRLF no longer produce eol-only diffs because git normalises on
+# `add`/`diff` for anything marked `text`. Binaries are never touched.
+#
+# NOT normalised on purpose: *.txt / *.tsv are CRLF-authored analysis dumps
+# and captured data -- leaving them unmanaged avoids churning ~90 files for no
+# benefit (they are not hand-edited). Add an explicit rule if that changes.
+
+# --- Source we hand-edit: force LF in the repo and on checkout ---------------
+*.py    text eol=lf
+*.md    text eol=lf
+*.c     text eol=lf
+*.h     text eol=lf
+*.json  text eol=lf
+*.yaml  text eol=lf
+*.yml   text eol=lf
+*.sh    text eol=lf
+*.htm   text eol=lf
+*.html  text eol=lf
+*.cfg   text eol=lf
+*.ini   text eol=lf
+*.toml  text eol=lf
+.gitattributes text eol=lf
+.gitignore     text eol=lf
+
+# PowerShell scripts are LF here; pwsh handles LF fine.
+*.ps1   text eol=lf
+
+# Windows shell scripts genuinely want CRLF.
+*.bat   text eol=crlf
+*.cmd   text eol=crlf
+
+# --- Binary assets: never normalise, never text-diff -------------------------
+*.exe   binary
+*.dll   binary
+*.pak   binary
+*.PAK   binary
+*.bin   binary
+*.dat   binary
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.gif   binary
+*.bmp   binary
+*.ico   binary
+*.wav   binary
+*.zip   binary
+*.gz    binary
+*.jar   binary
+*.pdf   binary

@@ -1,0 +1,76 @@
+D6T height pc0 = 1536 world, 96 local (ids 1 0 model 1)
+D6T NO HEIGHT FIX live
+D6T go: F11 > SERPENT TEMPLE - BEFORE THE TIGHT SPOT
+D6T moved pc0 h1536 from -3780 -1678 864 want -3780 -1678 864 got -3780 -1678 864 hit 0
+D6T blocked pc0 h1536 from -3943 -1602 853 want -3948 -1599 852 got -3943 -1602 852 hit 0
+D6T blocked pc0 h1536 from -3948 -1599 846 want -3951 -1595 847 got -3948 -1599 847 hit 0
+D6T blocked pc0 h1536 from -3948 -1599 882 want -3953 -1596 881 got -3948 -1599 881 hit 0
+D6T removing creature slot 12
+D6T removed 1 creatures
+D6T blocked pc0 h1536 from -3948 -1599 883 want -3949 -1599 883 got -3948 -1599 883 hit 0
+D6T blocked pc0 h1536 from -3926 -1599 864 want -3921 -1601 865 got -3926 -1599 864 hit 0
+D6T moved pc0 h1536 from -3828 -1653 883 want -3831 -1650 886 got -3831 -1650 886 hit 0
+D6T blocked pc0 h1536 from -3944 -1601 855 want -3948 -1598 856 got -3944 -1601 856 hit 0
+D6T blocked pc0 h1536 from -3944 -1601 884 want -3947 -1597 885 got -3944 -1601 884 hit 0
+D6T blocked pc0 h1536 from -3948 -1599 845 want -3953 -1599 843 got -3948 -1599 845 hit 0
+D6T blocked pc0 h1536 from -3948 -1599 884 want -3948 -1599 885 got -3948 -1599 884 hit 0
+D6T blocked pc0 h1536 from -3948 -1599 884 want -3949 -1599 884 got -3948 -1599 884 hit 0
+D6T blocked pc0 h1536 from -3948 -1599 883 want -3949 -1599 883 got -3948 -1599 883 hit 0
+D6T blocked pc0 h1536 from -3948 -1599 876 want -3949 -1599 875 got -3948 -1599 875 hit 0
+D6T blocked pc0 h1536 from -3948 -1599 884 want -3949 -1599 885 got -3948 -1599 884 hit 0
+D6T blocked pc0 h1536 from -3948 -1599 884 want -3948 -1599 885 got -3948 -1599 884 hit 0
+D6T blocked pc0 h1536 from -3948 -1599 884 want -3948 -1599 885 got -3948 -1599 884 hit 0
+D6T blocked pc0 h1536 from -3948 -1599 884 want -3948 -1599 885 got -3948 -1599 884 hit 0
+D6T blocked pc0 h1536 from -3948 -1599 884 want -3948 -1599 885 got -3948 -1599 884 hit 0
+D6T blocked pc0 h1536 from -3948 -1599 884 want -3949 -1599 884 got -3948 -1599 884 hit 0
+D6T blocked pc0 h1536 from -3948 -1599 878 want -3949 -1599 877 got -3948 -1599 877 hit 0
+D6T blocked pc0 h1536 from -3948 -1599 870 want -3949 -1599 870 got -3948 -1599 870 hit 0
+D6T moved pc0 h1536 from -3931 -1599 863 want -3931 -1599 862 got -3931 -1599 861 hit 0
+D6T blocked pc0 h1536 from -3948 -1599 884 want -3948 -1599 885 got -3948 -1599 884 hit 0
+D6T blocked pc0 h1536 from -3948 -1599 844 want -3948 -1598 842 got -3948 -1599 844 hit 0
+D6T blocked pc0 h1536 from -3948 -1599 844 want -3951 -1598 843 got -3948 -1599 844 hit 0
+D6T blocked pc0 h1536 from -3948 -1599 844 want -3949 -1599 843 got -3948 -1599 844 hit 0
+D6T blocked pc0 h1536 from -3948 -1599 844 want -3949 -1599 844 got -3948 -1599 844 hit 0
+D6T blocked pc0 h1536 from -3948 -1599 844 want -3949 -1599 844 got -3948 -1599 844 hit 0
+D6T blocked pc0 h1536 from -3948 -1599 844 want -3949 -1599 844 got -3948 -1599 844 hit 0
+D6T blocked pc0 h1536 from -3948 -1599 844 want -3949 -1599 844 got -3948 -1599 844 hit 0
+D6T blocked pc0 h1536 from -3948 -1599 844 want -3949 -1599 844 got -3948 -1599 844 hit 0
+D6T blocked pc0 h1536 from -3948 -1599 844 want -3949 -1599 844 got -3948 -1599 844 hit 0
+D6T blocked pc0 h1536 from -3948 -1599 844 want -3949 -1599 844 got -3948 -1599 844 hit 0
+D6T height pc5 = 1536 world, 96 local (ids 1 1 model 3)
+D6T blocked pc5 h1536 from -3948 -1599 884 want -3949 -1599 884 got -3948 -1599 884 hit 0
+D6T moved pc5 h1536 from -3948 -1599 884 want -3948 -1599 884 got -3948 -1599 884 hit 0
+D6T blocked pc5 h1536 from -3948 -1599 884 want -3948 -1599 884 got -3948 -1599 884 hit 0
+D6T blocked pc5 h1536 from -3948 -1599 863 want -3949 -1599 863 got -3948 -1599 863 hit 0
+D6T blocked pc5 h1536 from -3948 -1599 857 want -3949 -1599 857 got -3948 -1599 857 hit 0
+D6T blocked pc5 h1536 from -3948 -1599 848 want -3949 -1599 847 got -3948 -1599 847 hit 0
+D6T blocked pc5 h1536 from -3948 -1599 844 want -3949 -1599 843 got -3948 -1599 844 hit 0
+D6T blocked pc5 h1536 from -3948 -1599 847 want -3949 -1599 847 got -3948 -1599 847 hit 0
+D6T blocked pc5 h1536 from -3948 -1599 858 want -3949 -1599 858 got -3948 -1599 858 hit 0
+D6T blocked pc5 h1536 from -3948 -1599 870 want -3949 -1599 870 got -3948 -1599 870 hit 0
+D6T blocked pc5 h1536 from -3948 -1599 879 want -3949 -1599 880 got -3948 -1599 880 hit 0
+D6T blocked pc5 h1536 from -3948 -1599 884 want -3949 -1599 885 got -3948 -1599 884 hit 0
+D6T blocked pc5 h1536 from -3948 -1599 884 want -3949 -1599 883 got -3948 -1599 883 hit 0
+D6T blocked pc5 h1536 from -3948 -1599 874 want -3949 -1599 873 got -3948 -1599 873 hit 0
+D6T blocked pc5 h1536 from -3948 -1599 861 want -3949 -1599 860 got -3948 -1599 860 hit 0
+D6T blocked pc5 h1536 from -3948 -1599 848 want -3949 -1599 847 got -3948 -1599 847 hit 0
+D6T blocked pc5 h1536 from -3948 -1599 844 want -3949 -1599 844 got -3948 -1599 844 hit 0
+D6T blocked pc5 h1536 from -3948 -1599 844 want -3949 -1599 844 got -3948 -1599 844 hit 0
+D6T moved pc5 h1536 from -3940 -1599 858 want -3940 -1599 857 got -3940 -1599 857 hit 0
+D6T blocked pc5 h1536 from -3927 -1599 864 want -3926 -1599 864 got -3927 -1599 864 hit 0
+D6T blocked pc5 h1536 from -3927 -1599 864 want -3926 -1599 864 got -3927 -1599 864 hit 0
+D6T blocked pc5 h1536 from -3927 -1599 864 want -3926 -1599 864 got -3927 -1599 864 hit 0
+D6T blocked pc5 h1536 from -3927 -1599 864 want -3926 -1599 864 got -3927 -1599 864 hit 0
+D6T blocked pc5 h1536 from -3927 -1599 864 want -3926 -1599 864 got -3927 -1599 864 hit 0
+D6T moved pc5 h1536 from -3948 -1599 865 want -3948 -1599 865 got -3948 -1599 865 hit 0
+D6T blocked pc5 h1536 from -3948 -1599 884 want -3949 -1599 885 got -3948 -1599 884 hit 0
+D6T blocked pc5 h1536 from -3948 -1599 884 want -3949 -1599 885 got -3948 -1599 884 hit 0
+D6T blocked pc5 h1536 from -3948 -1599 884 want -3949 -1599 885 got -3948 -1599 884 hit 0
+D6T moved pc5 h1536 from -3948 -1599 873 want -3948 -1599 872 got -3948 -1599 872 hit 0
+D6T blocked pc5 h1536 from -3948 -1599 855 want -3949 -1599 855 got -3948 -1599 855 hit 0
+D6T blocked pc5 h1536 from -3948 -1599 844 want -3951 -1598 843 got -3948 -1599 844 hit 0
+D6T blocked pc5 h1536 from -3948 -1599 846 want -3951 -1598 847 got -3948 -1599 847 hit 0
+D6T blocked pc5 h1536 from -3948 -1599 869 want -3949 -1599 869 got -3948 -1599 869 hit 0
+D6T blocked pc5 h1536 from -3948 -1599 877 want -3949 -1599 877 got -3948 -1599 877 hit 0
+D6T blocked pc5 h1536 from -3948 -1599 884 want -3949 -1599 884 got -3948 -1599 884 hit 0
+D6T blocked pc5 h1536 from -3948 -1599 884 want -3949 -1599 884 got -3948 -1599 884 hit 0

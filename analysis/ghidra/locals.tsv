@@ -1,0 +1,16 @@
+# locals.tsv -- curated local-variable names for the decomp corpus (decomp-improvement-plan.md #9)
+#
+# Applied by Deep6Dump.java (step 2f) via HighFunctionDBUtil so the dump's own decompile picks them up.
+# LOWEST-ROI item by design: #1/#2/#5/#6/#8 already cleared most iVar/local noise, so this pays off
+# only in the handful of most-read functions. Seed it as those get hand-analyzed.
+#
+# FORMAT: three TAB-separated columns -- function <TAB> ghidra-autoname <TAB> new-name
+#   - ghidra-autoname = the decompiler's current name for the local (e.g. local_68, iVar1).
+#   - PREFER STACK locals (local_XX): the autoname encodes the stack offset, so the key is STABLE
+#     across re-dumps. Register temporaries (iVarN/uVarN) can be renamed too but their autonames
+#     drift between decompiles -- only seed those if you re-verify after each dump.
+#   - only name a local whose meaning is CONFIRMED; a guessed name is worse than iVar1.
+#
+# function<TAB>autoname<TAB>newname
+GivePCGold_	local_68	goldItem
+GivePCGold_	local_10	mergeOut
